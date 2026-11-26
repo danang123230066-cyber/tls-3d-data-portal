@@ -1,8 +1,87 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D Explorer | TLS Portal</title><link rel="stylesheet" href="../assets/css/style.css"></head>
-<body><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">TLS</span><span>TLS <b>3D PORTAL</b></span></a><nav><a href="../index.html">Beranda</a><a class="active" href="viewer.html">3D Explorer</a><a href="catalog.html">Katalog Data</a><a href="metadata.html">Metadata</a><a href="download.html">Unduhan</a></nav></header>
-<main class="page"><div class="eyebrow">INTERACTIVE VISUALIZATION</div><h1 class="page-title">3D Explorer</h1><p class="page-lead">Viewer point cloud TLS. Hubungkan direktori hasil konversi Potree agar data dapat dimuat bertahap di browser.</p>
-<div class="viewer-shell"><div class="viewer-toolbar"><span><i class="pulse"></i> VIEWER STATUS</span><span class="tag" id="viewer-status">Belum dikonfigurasi</span></div>
-<div class="viewer-placeholder" id="viewer-placeholder"><div class="viewer-cross">＋</div><div class="viewer-message"><h2>3D viewer siap dihubungkan</h2><p>Belum ada URL Potree yang dikonfigurasi. Jangan unggah LAZ belasan GB ke repository GitHub. Konversi LAZ dengan PotreeConverter, host hasilnya pada object storage, lalu hubungkan viewer.</p><a class="btn primary" href="../docs/SETUP-ID.md">Baca panduan integrasi</a></div><div class="viewer-grid"></div></div></div>
-<div class="info-grid"><article class="panel"><h3>Data sumber</h3><p>Point cloud TLS (LAZ)</p></article><article class="panel"><h3>Format visualisasi</h3><p>Potree octree / metadata.json</p></article><article class="panel"><h3>Catatan</h3><p>Koordinat, satuan, dan transformasi harus diverifikasi sebelum publikasi.</p></article></div>
-</main><footer><span>TLS 3D DATA PORTAL</span><span>3D Explorer</span></footer><script src="../assets/js/app.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TLS 3D Data Explorer</title>
+
+    <link rel="stylesheet" href="../assets/potree/potree.css">
+    <link rel="stylesheet" href="../assets/libs/jquery-ui/jquery-ui.min.css">
+    <link rel="stylesheet" href="../assets/libs/openlayers3/ol.css">
+    <link rel="stylesheet" href="../assets/libs/spectrum/spectrum.css">
+    <link rel="stylesheet" href="../assets/libs/jstree/themes/mixed/style.css">
+
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .potree_container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <script src="../assets/libs/jquery/jquery-3.1.1.min.js"></script>
+    <script src="../assets/libs/spectrum/spectrum.js"></script>
+    <script src="../assets/libs/jquery-ui/jquery-ui.min.js"></script>
+    <script src="../assets/libs/other/BinaryHeap.js"></script>
+    <script src="../assets/libs/tween/tween.min.js"></script>
+    <script src="../assets/libs/d3/d3.js"></script>
+    <script src="../assets/libs/proj4/proj4.js"></script>
+    <script src="../assets/libs/openlayers3/ol.js"></script>
+    <script src="../assets/libs/i18next/i18next.js"></script>
+    <script src="../assets/libs/jstree/jstree.js"></script>
+    <script src="../assets/potree/potree.js"></script>
+    <script src="../assets/libs/plasio/js/laslaz.js"></script>
+
+    <div class="potree_container">
+        <div id="potree_render_area"></div>
+        <div id="potree_sidebar_container"></div>
+    </div>
+
+    <script>
+        window.viewer = new Potree.Viewer(
+            document.getElementById("potree_render_area")
+        );
+
+        viewer.setEDLEnabled(false);
+        viewer.setFOV(60);
+        viewer.setPointBudget(1000000);
+        viewer.setBackground("skybox");
+
+        viewer.loadGUI(() => {
+            viewer.setLanguage("en");
+            viewer.toggleSidebar();
+        });
+
+        Potree.loadPointCloud(
+           "../pointcloud/metadata.json",
+            "TLS Inpit RL.56",
+            function (event) {
+                const pointcloud = event.pointcloud;
+
+                pointcloud.material.size = 1;
+                pointcloud.material.pointSizeType =
+                    Potree.PointSizeType.ADAPTIVE;
+                pointcloud.material.shape =
+                    Potree.PointShape.SQUARE;
+
+                viewer.scene.addPointCloud(pointcloud);
+                viewer.fitToScreen();
+            }
+        );
+    </script>
+
+</body>
+</html>
