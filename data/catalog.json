@@ -1,0 +1,49 @@
+{
+  "portal": {
+    "title": "TLS 3D Data Portal",
+    "study_area": "Inpit RL.56",
+    "source": "Terrestrial Laser Scanning"
+  },
+  "datasets": [
+    {
+      "id": "TLS-LAZ-001",
+      "name": "TLS Point Cloud",
+      "format": "LAZ",
+      "size": "Perlu diisi",
+      "status": "Belum dipublikasikan",
+      "description": "Point cloud sumber TLS. Lengkapi status raw/processed, jumlah titik, cakupan, dan sistem koordinat setelah pemeriksaan.",
+      "downloadUrl": "",
+      "viewerUrl": ""
+    },
+    {
+      "id": "TLS-DEM-001",
+      "name": "TLS Elevation Model",
+      "format": "DEM",
+      "size": "Perlu diisi",
+      "status": "Belum dipublikasikan",
+      "description": "Data elevasi yang tersedia. Dokumentasikan metode pembentukan dan resolusi grid.",
+      "downloadUrl": "",
+      "viewerUrl": ""
+    },
+    {
+      "id": "TLS-VTP-001",
+      "name": "TLS 3D Dataset",
+      "format": "VTP",
+      "size": "Perlu diisi",
+      "status": "Belum dipublikasikan",
+      "description": "Data 3D dalam format VTP. Pastikan apakah data raw atau hasil filtering/pemrosesan.",
+      "downloadUrl": "",
+      "viewerUrl": ""
+    },
+    {
+      "id": "TLS-GDB-001",
+      "name": "TLS Spatial Database",
+      "format": "GDB",
+      "size": "Perlu diisi",
+      "status": "Belum dipublikasikan",
+      "description": "File Geodatabase berisi indeks spasial dan tabel metadata yang sudah diverifikasi.",
+      "downloadUrl": "",
+      "viewerUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Data geospasial besar/privat - jangan commit ke Git
+*.laz
+*.las
+*.tif
+*.tiff
+*.vtp
+*.ply
+*.obj
+*.gdb/
+*.zip
+.env
+.env.*
